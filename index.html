@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectFlow - Advanced Project Management Platform</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/kanban.css">
+    <link rel="stylesheet" href="styles/mobile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-content">
+                <div class="loading-logo">
+                    <i data-lucide="layers"></i>
+                    <h2>ProjectFlow</h2>
+                </div>
+                <div class="loading-spinner"></div>
+                <p>Loading your workspace...</p>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="layers"></i>
+                    <span>ProjectFlow</span>
+                </div>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3>Main</h3>
+                    <ul>
+                        <li><a href="#dashboard" class="nav-link active" data-page="dashboard">
+                            <i data-lucide="home"></i>
+                            <span>Dashboard</span>
+                        </a></li>
+                        <li><a href="#projects" class="nav-link" data-page="projects">
+                            <i data-lucide="folder"></i>
+                            <span>Projects</span>
+                        </a></li>
+                        <li><a href="#boards" class="nav-link" data-page="boards">
+                            <i data-lucide="trello"></i>
+                            <span>Boards</span>
+                        </a></li>
+                        <li><a href="#calendar" class="nav-link" data-page="calendar">
+                            <i data-lucide="calendar"></i>
+                            <span>Calendar</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Analytics</h3>
+                    <ul>
+                        <li><a href="#reports" class="nav-link" data-page="reports">
+                            <i data-lucide="bar-chart-3"></i>
+                            <span>Reports</span>
+                        </a></li>
+                        <li><a href="#time-tracking" class="nav-link" data-page="time-tracking">
+                            <i data-lucide="clock"></i>
+                            <span>Time Tracking</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Team</h3>
+                    <ul>
+                        <li><a href="#team" class="nav-link" data-page="team">
+                            <i data-lucide="users"></i>
+                            <span>Team</span>
+                        </a></li>
+                        <li><a href="#settings" class="nav-link" data-page="settings">
+                            <i data-lucide="settings"></i>
+                            <span>Settings</span>
+                        </a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="User">
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">John Doe</span>
+                        <span class="user-role">Project Manager</span>
+                    </div>
+                    <button class="user-menu-toggle">
+                        <i data-lucide="more-horizontal"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button id="mobile-menu-toggle" class="mobile-menu-toggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        <span id="current-page-title">Dashboard</span>
+                    </div>
+                </div>
+
+                <div class="top-bar-center">
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search projects, tasks, or team members...">
+                        <kbd>Ctrl+K</kbd>
+                    </div>
+                </div>
+
+                <div class="top-bar-right">
+                    <button class="quick-add-btn" id="quick-add-btn">
+                        <i data-lucide="plus"></i>
+                        <span>Quick Add</span>
+                    </button>
+                    <button class="notification-btn">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="view-switcher" id="view-switcher">
+                        <button class="view-btn active" data-view="kanban">
+                            <i data-lucide="trello"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i data-lucide="list"></i>
+                        </button>
+                        <button class="view-btn" data-view="calendar">
+                            <i data-lucide="calendar"></i>
+                        </button>
+                        <button class="view-btn" data-view="gantt">
+                            <i data-lucide="gantt-chart"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content" id="page-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page active">
+                    <div class="dashboard-header">
+                        <h1>Welcome back, John!</h1>
+                        <p>Here's what's happening with your projects today.</p>
+                    </div>
+
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i data-lucide="folder"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>12</h3>
+                                <p>Active Projects</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i data-lucide="check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>47</h3>
+                                <p>Tasks Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i data-lucide="clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>156h</h3>
+                                <p>Time Tracked</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i data-lucide="users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>8</h3>
+                                <p>Team Members</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content">
+                        <div class="dashboard-left">
+                            <div class="widget">
+                                <div class="widget-header">
+                                    <h3>Recent Activity</h3>
+                                    <button class="widget-menu">
+                                        <i data-lucide="more-horizontal"></i>
+                                    </button>
+                                </div>
+                                <div class="activity-feed" id="activity-feed">
+                                    <!-- Activity items will be populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <div class="widget">
+                                <div class="widget-header">
+                                    <h3>My Tasks</h3>
+                                    <button class="widget-menu">
+                                        <i data-lucide="more-horizontal"></i>
+                                    </button>
+                                </div>
+                                <div class="task-list" id="my-tasks">
+                                    <!-- Tasks will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-right">
+                            <div class="widget">
+                                <div class="widget-header">
+                                    <h3>Project Progress</h3>
+                                    <button class="widget-menu">
+                                        <i data-lucide="more-horizontal"></i>
+                                    </button>
+                                </div>
+                                <div class="progress-chart">
+                                    <canvas id="progress-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="widget">
+                                <div class="widget-header">
+                                    <h3>Upcoming Deadlines</h3>
+                                    <button class="widget-menu">
+                                        <i data-lucide="more-horizontal"></i>
+                                    </button>
+                                </div>
+                                <div class="deadline-list" id="deadline-list">
+                                    <!-- Deadlines will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boards Page -->
+                <div id="boards-page" class="page">
+                    <div class="boards-header">
+                        <div class="boards-title">
+                            <h1>Project Boards</h1>
+                            <p>Manage your projects with powerful Kanban boards</p>
+                        </div>
+                        <div class="boards-actions">
+                            <button class="btn btn-secondary" id="board-templates-btn">
+                                <i data-lucide="layout-template"></i>
+                                Templates
+                            </button>
+                            <button class="btn btn-primary" id="create-board-btn">
+                                <i data-lucide="plus"></i>
+                                Create Board
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="board-container" id="board-container">
+                        <!-- Kanban board will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Other pages will be added here -->
+                <div id="projects-page" class="page">
+                    <h1>Projects</h1>
+                    <p>Project management coming soon...</p>
+                </div>
+
+                <div id="calendar-page" class="page">
+                    <h1>Calendar</h1>
+                    <p>Calendar view coming soon...</p>
+                </div>
+
+                <div id="reports-page" class="page">
+                    <h1>Reports</h1>
+                    <p>Analytics and reports coming soon...</p>
+                </div>
+
+                <div id="time-tracking-page" class="page">
+                    <h1>Time Tracking</h1>
+                    <p>Time tracking features coming soon...</p>
+                </div>
+
+                <div id="team-page" class="page">
+                    <h1>Team</h1>
+                    <p>Team management coming soon...</p>
+                </div>
+
+                <div id="settings-page" class="page">
+                    <h1>Settings</h1>
+                    <p>Settings and preferences coming soon...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modals and Overlays -->
+        <div id="modal-overlay" class="modal-overlay">
+            <!-- Task Detail Modal -->
+            <div id="task-modal" class="modal task-modal">
+                <div class="modal-header">
+                    <h2>Task Details</h2>
+                    <button class="modal-close">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <!-- Task details will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Quick Add Modal -->
+            <div id="quick-add-modal" class="modal quick-add-modal">
+                <div class="modal-header">
+                    <h2>Quick Add</h2>
+                    <button class="modal-close">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <div class="quick-add-options">
+                        <button class="quick-add-option" data-type="task">
+                            <i data-lucide="check-square"></i>
+                            <span>New Task</span>
+                        </button>
+                        <button class="quick-add-option" data-type="project">
+                            <i data-lucide="folder-plus"></i>
+                            <span>New Project</span>
+                        </button>
+                        <button class="quick-add-option" data-type="board">
+                            <i data-lucide="trello"></i>
+                            <span>New Board</span>
+                        </button>
+                        <button class="quick-add-option" data-type="team">
+                            <i data-lucide="user-plus"></i>
+                            <span>Invite Member</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Floating Action Button (Mobile) -->
+        <button id="fab" class="fab">
+            <i data-lucide="plus"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/kanban.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>
